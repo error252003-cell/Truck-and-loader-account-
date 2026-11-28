@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حصر عربيات النقل</title>
+<meta name="theme-color" content="#1a2639">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9ecf0;--card:#fff;--ink:#1a2639;--mute:#5c6879;--line:#cdd3dc;--navy:#1a2639;--navy2:#2a3a57;--orange:#fb7f06;--orange-d:#c25f00;--on-orange:#1a2639;--inset:#eef1f5;--accent:#fb7f06}
+@media (prefers-color-scheme:dark){:root{--bg:#0d131e;--card:#172030;--ink:#eef1f6;--mute:#9aa7ba;--line:#2b384c;--navy:#101827;--navy2:#22314b;--inset:#0f1725;color-scheme:dark}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo','Segoe UI',Tahoma,sans-serif;font-size:16px;line-height:1.5}
+button{font-family:inherit;cursor:pointer;border:0;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--navy2),var(--navy) 70%);color:#fff;border-bottom:5px solid var(--orange);border-radius:0 0 26px 26px;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 18px}
+.hero:before,.hero:after{content:"";position:absolute;left:-30px;height:7px;background:var(--orange);transform:skewX(-35deg);border-radius:2px;opacity:.9}
+.hero:before{top:26px;width:120px}.hero:after{top:44px;width:80px;opacity:.6}
+.hero .in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:14px;position:relative}
+.hero img{width:112px;height:auto;flex:none;filter:drop-shadow(0 3px 0 rgba(0,0,0,.25))}
+.hero h1{font-size:25px;font-weight:900;margin:0;line-height:1.2;letter-spacing:-.2px}
+.site{color:var(--orange);font-size:14px;font-weight:700;margin-top:4px}
+.site:empty:before{content:"رحلات الردش والرمل"}
+main{max-width:560px;margin:0 auto;padding:16px 14px 110px}
+
+.daybar{display:flex;gap:8px;align-items:center;margin-bottom:14px}
+.daybar button.nav{width:50px;height:50px;border-radius:14px;background:var(--navy);color:#fff;font-size:26px;font-weight:900;box-shadow:0 4px 0 rgba(0,0,0,.28)}
+.daybar button.nav:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.28)}
+.daybar input{flex:1;height:50px;text-align:center;font-weight:900;font-size:16px;border:2px solid var(--navy);background:var(--card)}
+.today{height:50px;padding:0 14px;border-radius:14px;background:var(--orange);color:var(--on-orange);font-weight:900;font-size:14px;box-shadow:0 4px 0 var(--orange-d)}
+
+.totals{background:linear-gradient(160deg,var(--navy2),var(--navy));color:#fff;border-radius:18px;padding:16px 18px;margin-bottom:16px;border-inline-start:8px solid var(--orange);box-shadow:0 5px 0 rgba(0,0,0,.2)}
+.totals .big{display:flex;align-items:baseline;gap:10px}
+.totals .big b{font-size:56px;font-weight:900;line-height:1;color:var(--orange)}
+.totals .big span{font-size:15px;opacity:.85;font-weight:700}
+.groups{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.groups div{background:rgba(255,255,255,.1);border-inline-start:4px solid var(--orange);border-radius:8px;padding:5px 10px;font-size:14px;font-weight:900}
+.groups em{font-style:normal;font-weight:500;opacity:.85}
+
+.truck{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;margin-bottom:16px;box-shadow:0 5px 0 var(--line)}
+.truck.sand{border-inline-start:10px solid #e0b43c}.truck.rubble{border-inline-start:10px solid #7b6f66}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.no{font-weight:900;font-size:20px}
+.mat{font-size:13px;font-weight:900;padding:2px 12px;border-radius:99px}
+.sand .mat{background:#e0b43c;color:#2a1d00}.rubble .mat{background:#7b6f66;color:#fff}
+.plate{margin-inline-start:auto;display:flex;align-items:center;gap:8px;background:#f2b52c;color:#1a1a1a;border:2.5px solid #1a1a1a;border-radius:7px;padding:2px 10px;font-weight:900;font-size:18px;letter-spacing:1px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.plate i{width:2px;align-self:stretch;background:#1a1a1a;opacity:.6}
+.meta{color:var(--mute);font-size:14px;font-weight:700;margin:6px 0 12px}
+.ctr{display:flex;align-items:stretch;gap:10px}
+.plus{flex:3;height:108px;border-radius:18px;background:var(--orange);color:var(--on-orange);font-size:72px;font-weight:900;line-height:1;box-shadow:0 6px 0 var(--orange-d)}
+.minus{flex:1;height:108px;border-radius:16px;background:var(--navy);color:#fff;font-size:40px;font-weight:900;line-height:1;box-shadow:0 6px 0 rgba(0,0,0,.3)}
+.plus:active{transform:translateY(4px);box-shadow:0 2px 0 var(--orange-d)}
+.minus:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.cnt{flex:1.4;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:76px}
+.cnt b{font-size:60px;font-weight:900;line-height:1}
+.cnt{cursor:pointer}
+.cnt span{font-size:12px;color:var(--mute);font-weight:700}
+.vol{margin-top:14px;font-size:15px;font-weight:900;background:var(--inset);border-radius:10px;padding:7px 10px;text-align:center}
+.acts{display:flex;gap:8px;margin-top:10px}
+.sm{background:transparent;border:2px solid var(--line);border-radius:10px;padding:3px 14px;font-size:13px;font-weight:700;color:var(--mute)}
+.sm.warn{border-color:#d1432c;color:#d1432c}
+.empty{text-align:center;color:var(--mute);padding:34px 10px;border:3px dashed var(--line);border-radius:18px;font-weight:700}
+
+.bar{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--navy);border-top:4px solid var(--orange);display:flex;gap:8px;max-width:560px;margin:0 auto;border-radius:20px 20px 0 0}
+.add{flex:1.7;height:52px;border-radius:14px;background:var(--orange);color:var(--on-orange);font-size:17px;font-weight:900;box-shadow:0 4px 0 var(--orange-d)}
+.add:active{transform:translateY(2px);box-shadow:0 2px 0 var(--orange-d)}
+.bar .ghost{flex:1;height:52px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;font-weight:700}
+
+.sheet{position:fixed;inset:0;background:rgba(5,10,20,.65);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.sheet.on{display:flex}
+.panel{background:var(--card);width:100%;max-width:560px;border-radius:22px 22px 0 0;border-top:5px solid var(--orange);padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:92%;overflow:auto}
+.panel h2{margin:0 0 10px;font-size:20px;font-weight:900}
+label{display:block;font-size:14px;font-weight:700;margin:10px 0 4px}
+input,select{width:100%;height:46px;border-radius:12px;border:2px solid var(--line);background:var(--inset);color:var(--ink);font-family:inherit;font-size:17px;padding:0 12px}
+.row{display:flex;gap:10px}.row>div{flex:1}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;height:46px;border-radius:12px;border:2px solid var(--line);background:var(--inset);font-weight:900;font-size:16px}
+.seg button.on{background:var(--navy);color:#fff;border-color:var(--orange)}
+.hint{font-size:12px;color:var(--mute);margin-top:3px}
+.save{width:100%;height:52px;margin-top:16px;border-radius:14px;background:var(--orange);color:var(--on-orange);font-size:18px;font-weight:900;box-shadow:0 4px 0 var(--orange-d)}
+.cancel{width:100%;height:42px;margin-top:8px;background:transparent;color:var(--mute);font-weight:700}
+.err{color:#d1432c;font-size:13px;min-height:18px;margin-top:6px;font-weight:700}
+.menu button.item{display:block;width:100%;text-align:start;height:50px;margin-top:8px;border-radius:12px;background:var(--inset);border:2px solid var(--line);padding:0 14px;font-size:16px;font-weight:700}
+.menu .danger{color:#d1432c}
+.logrow{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid var(--line)}
+.logrow .t{font-weight:900;min-width:64px;color:var(--orange-d)}
+.logrow .x{margin-inline-start:auto;background:var(--navy);color:#fff;border-radius:10px;width:38px;height:38px;font-weight:900}
+.loader{background:var(--card);border:2px solid var(--line);border-inline-start:10px solid #4a78a8;border-radius:18px;padding:14px;margin-bottom:16px;box-shadow:0 5px 0 var(--line)}
+.loader .hd{display:flex;align-items:center;gap:10px}
+.loader .hd .ttl{font-weight:900;font-size:20px}
+.loader .hd .tot{margin-inline-start:auto;text-align:end;line-height:1.1}
+.loader .hd .tot b{font-size:44px;font-weight:900}
+.loader .hd .tot span{font-size:13px;color:var(--mute);font-weight:700;margin-inline-start:4px}
+.loader .sub{color:var(--mute);font-size:14px;font-weight:700;margin-top:2px}
+.prow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 2px;border-bottom:1px solid var(--line);font-weight:700}
+.prow .rng{font-weight:900}.prow .hrs{color:var(--mute);font-size:14px}
+.prow .sm{margin-inline-start:auto}
+.prow .x{margin-inline-start:0;background:var(--navy);color:#fff;border-radius:10px;width:36px;height:36px;font-weight:900}
+.ladd{width:100%;height:48px;margin-top:12px;border-radius:14px;background:var(--navy);color:#fff;font-size:16px;font-weight:900;box-shadow:0 4px 0 rgba(0,0,0,.28)}
+.ladd:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.28)}
+.prev{margin-top:10px;font-weight:900;text-align:center;background:var(--inset);border-radius:10px;padding:7px}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--navy);color:#fff;border:2px solid var(--orange);border-radius:12px;padding:8px 14px;font-weight:700;font-size:14px;z-index:30;display:none;max-width:90%;text-align:center}
+.toast.on{display:block}
+.run{margin-top:12px;background:var(--inset);border-radius:12px;padding:10px 12px;font-weight:900;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.run .dot{width:12px;height:12px;border-radius:50%;background:#2fa86d;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.run b{color:var(--orange-d)}
+.stop{width:100%;height:58px;margin-top:10px;border-radius:14px;background:#d1432c;color:#fff;font-size:19px;font-weight:900;box-shadow:0 4px 0 #8f2d1d}
+.stop:active{transform:translateY(2px);box-shadow:0 2px 0 #8f2d1d}
+.ctas{display:flex;gap:8px;margin-top:12px}
+.go{flex:2;height:58px;border-radius:14px;background:var(--orange);color:var(--on-orange);font-size:19px;font-weight:900;box-shadow:0 4px 0 var(--orange-d)}
+.go:active{transform:translateY(2px);box-shadow:0 2px 0 var(--orange-d)}
+.go2{flex:1;height:58px;border-radius:14px;background:var(--inset);border:2px solid var(--line);font-weight:700;font-size:13px;line-height:1.3}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+  <img src="logo-white.png" alt="شعار حصر عربيات النقل">
+  <div><h1>حصر عربيات النقل</h1><div class="site" id="siteLbl"></div></div>
+</div></header>
+<main>
+  <div class="daybar">
+    <button class="nav" id="prev" aria-label="اليوم السابق">›</button>
+    <input type="date" id="dayIn">
+    <button class="nav" id="next" aria-label="اليوم التالي">‹</button>
+    <button class="today" id="todayBtn" style="width:auto">اليوم</button>
+  </div>
+  <div class="totals" id="totals"></div>
+  <div class="loader" id="loader"></div>
+  <div id="list"></div>
+</main>
+
+<div class="bar">
+  <button class="add" id="addBtn">+ إضافة عربية</button>
+  <button class="ghost" id="logBtn">السجل</button>
+  <button class="ghost" id="menuBtn">المزيد</button>
+</div>
+
+<div class="sheet" id="sheet"><div class="panel">
+  <h2 id="fTitle">عربية جديدة</h2>
+  <div class="row">
+    <div><label for="fNo">رقم العربية</label><input id="fNo" inputmode="numeric"></div>
+    <div><label for="fCap">السعة</label><input id="fCap" inputmode="decimal" placeholder="8"></div>
+    <div style="flex:.8"><label for="fUnit">الوحدة</label><select id="fUnit"><option value="م³">م³</option><option value="طن">طن</option></select></div>
+  </div>
+  <label>نوع الحمولة</label>
+  <div class="seg" id="fMat"><button type="button" data-v="ردش" class="on">ردش</button><button type="button" data-v="رمل">رمل</button></div>
+  <label>لوحة العربية</label>
+  <div class="row">
+    <div><input id="fLet" placeholder="حروف مثل: ن ب ك" autocomplete="off"></div>
+    <div><input id="fDig" inputmode="numeric" placeholder="أرقام مثل: 1234" autocomplete="off"></div>
+  </div>
+  <div class="hint">الحروف عربي فقط، والأرقام بتتكتب إنجليزي.</div>
+  <div class="row">
+    <div><label for="fDrv">اسم السواق (اختياري)</label><input id="fDrv" autocomplete="off"></div>
+    <div><label for="fPrice">سعر الرحلة (اختياري)</label><input id="fPrice" inputmode="decimal" placeholder="جنيه"></div>
+  </div>
+  <div class="err" id="fErr"></div>
+  <button class="save" id="saveBtn">حفظ</button>
+  <button class="cancel" id="cancelBtn">إلغاء</button>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<div class="sheet" id="sSheet"><div class="panel">
+  <h2>بداية شغل اللودر</h2>
+  <label for="sTime">بدأ الساعة كام؟</label>
+  <input type="time" id="sTime">
+  <div class="hint">النهاية هتتحسب لوحدها لما تدوس «وقف». لو الوقت اللي كتبته أكبر من الساعة دلوقتي هيتحسب من امبارح.</div>
+  <div class="err" id="sErr"></div>
+  <button class="save" id="sSave">ابدأ</button>
+  <button class="cancel" id="sCancel">إلغاء</button>
+</div></div>
+
+<div class="sheet" id="cSheet"><div class="panel">
+  <h2 id="cTitle">عدد الرحلات</h2>
+  <label for="cNum">عدد الرحلات في اليوم ده</label>
+  <input id="cNum" inputmode="numeric">
+  <div class="hint">الرحلات الزيادة بتتسجل بالوقت الحالي، والنقص بيمسح آخر رحلات.</div>
+  <div class="err" id="cErr"></div>
+  <button class="save" id="cSave">حفظ</button>
+  <button class="cancel" id="cCancel">إلغاء</button>
+</div></div>
+
+<div class="sheet" id="lSheet"><div class="panel">
+  <h2 id="lTitle">ساعات اللودر</h2>
+  <div class="row">
+    <div><label for="lFrom">من الساعة</label><input type="time" id="lFrom"></div>
+    <div><label for="lTo">إلى الساعة</label><input type="time" id="lTo"></div>
+  </div>
+  <div class="prev" id="lPrev">—</div>
+  <div class="hint">لو وقت النهاية أقل من البداية هتتحسب لليوم اللي بعده.</div>
+  <label for="lNote">ملاحظة (اختياري)</label>
+  <input id="lNote" placeholder="مثال: تحميل ردش من الموقع">
+  <div class="err" id="lErr"></div>
+  <button class="save" id="lSave">حفظ</button>
+  <button class="cancel" id="lCancel">إلغاء</button>
+</div></div>
+
+<div class="sheet" id="logSheet"><div class="panel">
+  <h2 id="logTitle">سجل اليوم</h2>
+  <div id="logList"></div>
+  <button class="cancel" id="logClose">إغلاق</button>
+</div></div>
+
+<div class="sheet" id="menuSheet"><div class="panel menu">
+  <h2>المزيد</h2>
+  <label for="siteIn">اسم الموقع أو المشروع</label>
+  <input id="siteIn" placeholder="مثال: عمارة التجمع">
+  <label for="rateIn">سعر ساعة اللودر (اختياري)</label>
+  <input id="rateIn" inputmode="decimal" placeholder="جنيه">
+  <button class="item" id="expLoader">تصدير ساعات اللودر (Excel)</button>
+  <button class="item" id="expDay">تصدير حصر اليوم (Excel)</button>
+  <button class="item" id="expAll">تصدير الحصر كله (Excel)</button>
+  <button class="item" id="autoBtn">النسخ التلقائي اليومي: شغّال</button>
+  <div class="hint" id="autoHint"></div>
+  <button class="item" id="bkp">حفظ نسخة احتياطية الآن</button>
+  <button class="item" id="rst">استرجاع نسخة احتياطية</button>
+  <button class="item danger" id="clrDay">تصفير رحلات اليوم</button>
+  <input type="file" id="file" accept=".json,application/json" hidden>
+  <div class="err" id="mMsg"></div>
+  <button class="cancel" id="menuClose">إغلاق</button>
+</div></div>
+
+<script>
+(function(){
+  var KEY='truck-counter-v2', S={site:'',trucks:[],log:[],loader:[],loaderRate:0,run:null}, editId=null, mat='ردش', armed={}, day=today();
+  var $=function(i){return document.getElementById(i)};
+  function pad(n){return n<10?'0'+n:''+n}
+  function today(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+  function shift(s,n){var p=s.split('-');var d=new Date(+p[0],+p[1]-1,+p[2]+n);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+  function nowT(){var d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())}
+  function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&o.trucks&&o.log){S=o;S.loader=S.loader||[];S.loaderRate=S.loaderRate||0;S.run=S.run||null}}}catch(e){}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}idbQueue()}
+  var AR='٠١٢٣٤٥٦٧٨٩';
+  function toAr(s){return String(s)}
+  function toEn(s){return String(s).replace(/[٠-٩]/g,function(d){return AR.indexOf(d)})}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function fmt(n){return toAr(Math.round(n*100)/100)}
+  function buzz(){try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}}
+  function dayLog(d){return S.log.filter(function(l){return l.day===d})}
+  function cnt(id,d){return S.log.filter(function(l){return l.tid===id&&l.day===d}).length}
+  function truck(id){return S.trucks.filter(function(t){return t.id===id})[0]}
+  function plateTxt(t){return (t.letters+' '+toAr(t.digits)).trim()}
+
+  function render(){
+    $('dayIn').value=day;
+    $('todayBtn').style.display=day===today()?'none':'block';
+    renderLoader();
+    $('siteLbl').textContent=S.site||'';
+    var tot=0,cost=0,hasCost=false,g={};
+    S.trucks.forEach(function(t){
+      var c=cnt(t.id,day);tot+=c;
+      if(t.price>0){cost+=c*t.price;hasCost=true}
+      var k=t.mat+'|'+t.unit;g[k]=g[k]||{mat:t.mat,unit:t.unit,trips:0,vol:0};
+      g[k].trips+=c;g[k].vol+=c*t.cap;
+    });
+    var gh=Object.keys(g).map(function(k){var x=g[k];
+      return '<div>'+esc(x.mat)+' <em>'+fmt(x.trips)+' رحلة · '+fmt(x.vol)+' '+esc(x.unit)+'</em></div>'}).join('');
+    var lm=loaderMins(day);if(lm>0)gh+='<div>اللودر <em>'+hrsDec(lm)+' ساعة</em></div>';
+    if(hasCost)gh+='<div>التكلفة <em>'+fmt(cost)+' جنيه</em></div>';
+    $('totals').innerHTML='<div class="big"><b>'+fmt(tot)+'</b><span>رحلة في اليوم ده</span></div>'+(gh?'<div class="groups">'+gh+'</div>':'');
+    if(!S.trucks.length){$('list').innerHTML='<div class="empty">لسه مفيش عربيات. دوس «إضافة عربية» وسجّل رقمها ولوحتها وسعتها.</div>';return}
+    $('list').innerHTML=S.trucks.map(function(t){
+      var c=cnt(t.id,day);
+      var plate=(t.letters||t.digits)?'<div class="plate"><span>'+esc(t.letters)+'</span><i></i><span>'+esc(toAr(t.digits))+'</span></div>':'';
+      var meta='السعة: '+fmt(t.cap)+' '+esc(t.unit)+(t.driver?' · السواق: '+esc(t.driver):'');
+      return '<div class="truck '+(t.mat==='رمل'?'sand':'rubble')+'" data-id="'+t.id+'">'+
+        '<div class="top"><span class="no">عربية '+esc(toAr(t.no))+'</span><span class="mat">'+esc(t.mat)+'</span>'+plate+'</div>'+
+        '<div class="meta">'+meta+'</div>'+
+        '<div class="ctr"><button class="plus" data-a="inc" aria-label="زيادة">+</button>'+
+        '<div class="cnt" data-a="cedit"><b>'+fmt(c)+'</b><span>✎ رحلة</span></div>'+
+        '<button class="minus" data-a="dec" aria-label="نقص">−</button></div>'+
+        '<div class="vol">الكمية: '+fmt(c*t.cap)+' '+esc(t.unit)+'</div>'+
+        '<div class="acts"><button class="sm" data-a="edit">تعديل</button>'+
+        '<button class="sm'+(armed[t.id]?' warn':'')+'" data-a="del">'+(armed[t.id]?'اضغط تاني للحذف':'حذف')+'</button></div></div>';
+    }).join('');
+  }
+
+  $('list').addEventListener('click',function(e){
+    var b=e.target.closest('[data-a]');if(!b)return;
+    var id=+b.closest('.truck').getAttribute('data-id'),t=truck(id);if(!t)return;
+    var a=b.getAttribute('data-a');
+    if(a==='inc'){S.log.push({id:Date.now()+Math.random(),tid:id,day:day,time:nowT()});buzz();save();render()}
+    else if(a==='dec'){
+      for(var i=S.log.length-1;i>=0;i--){if(S.log[i].tid===id&&S.log[i].day===day){S.log.splice(i,1);buzz();save();render();break}}
+    }
+    else if(a==='cedit'){openCount(t)}
+    else if(a==='edit'){openForm(t)}
+    else if(a==='del'){
+      if(armed[id]){S.trucks=S.trucks.filter(function(x){return x.id!==id});S.log=S.log.filter(function(l){return l.tid!==id});delete armed[id];save();render()}
+      else{armed={};armed[id]=1;render();setTimeout(function(){if(armed[id]){delete armed[id];render()}},3000)}
+    }
+  });
+
+  /* day navigation */
+  $('prev').onclick=function(){day=shift(day,-1);render()};
+  $('next').onclick=function(){day=shift(day,1);render()};
+  $('todayBtn').onclick=function(){day=today();render()};
+  $('dayIn').onchange=function(){if(this.value){day=this.value;render()}};
+
+  /* truck form */
+  var sheet=$('sheet');
+  function setMat(v){mat=v;[].forEach.call(document.querySelectorAll('#fMat button'),function(b){b.classList.toggle('on',b.getAttribute('data-v')===v)})}
+  $('fMat').addEventListener('click',function(e){var b=e.target.closest('button');if(b)setMat(b.getAttribute('data-v'))});
+  function openForm(t){
+    editId=t?t.id:null;
+    $('fTitle').textContent=t?'تعديل العربية':'عربية جديدة';
+    $('fNo').value=t?toAr(t.no):toAr(S.trucks.length+1);
+    $('fCap').value=t?toAr(t.cap):'';
+    $('fUnit').value=t?t.unit:'م³';
+    $('fLet').value=t?t.letters:'';
+    $('fDig').value=t?toAr(t.digits):'';
+    $('fDrv').value=t?(t.driver||''):'';
+    $('fPrice').value=t&&t.price?toAr(t.price):'';
+    $('fErr').textContent='';
+    setMat(t?t.mat:'ردش');
+    sheet.classList.add('on');
+  }
+  function closeAll(){[].forEach.call(document.querySelectorAll('.sheet'),function(s){s.classList.remove('on')})}
+  $('addBtn').onclick=function(){openForm(null)};
+  $('cancelBtn').onclick=closeAll;$('logClose').onclick=closeAll;$('menuClose').onclick=closeAll;
+  [].forEach.call(document.querySelectorAll('.sheet'),function(s){s.addEventListener('click',function(e){if(e.target===s)closeAll()})});
+  $('fLet').addEventListener('input',function(){this.value=this.value.replace(/[^\u0621-\u064A ]/g,'')});
+  $('fDig').addEventListener('input',function(){this.value=toAr(toEn(this.value).replace(/[^0-9]/g,''))});
+  function num(s){return parseFloat(toEn(s).replace('٫','.'))}
+  $('saveBtn').onclick=function(){
+    var no=toEn($('fNo').value).trim(),cap=num($('fCap').value),price=num($('fPrice').value)||0;
+    var rec={no:no,cap:cap,unit:$('fUnit').value,mat:mat,
+      letters:$('fLet').value.replace(/\s+/g,' ').trim(),digits:toEn($('fDig').value).replace(/[^0-9]/g,''),
+      driver:$('fDrv').value.trim(),price:price};
+    if(!no){$('fErr').textContent='اكتب رقم العربية.';return}
+    if(!(cap>0)){$('fErr').textContent='اكتب سعة العربية بالأرقام.';return}
+    if(editId){var t=truck(editId);if(t)for(var k in rec)t[k]=rec[k]}
+    else{rec.id=Date.now();S.trucks.push(rec)}
+    save();closeAll();render();
+  };
+
+  /* log */
+  function openLog(){
+    var rows=dayLog(day).sort(function(a,b){return a.time<b.time?1:-1});
+    $('logTitle').textContent='سجل '+toAr(day)+' ('+fmt(rows.length)+' رحلة)';
+    $('logList').innerHTML=rows.length?rows.map(function(l){
+      var t=truck(l.tid);
+      return '<div class="logrow"><span class="t">'+toAr(l.time.slice(0,5))+'</span><span>'+(t?('عربية '+esc(toAr(t.no))+' · '+esc(t.mat)):'عربية محذوفة')+'</span><button class="x" data-id="'+l.id+'" aria-label="حذف">✕</button></div>';
+    }).join(''):'<div class="empty">مفيش رحلات متسجلة في اليوم ده.</div>';
+    $('logSheet').classList.add('on');
+  }
+  $('logBtn').onclick=openLog;
+  $('logList').addEventListener('click',function(e){
+    var b=e.target.closest('.x');if(!b)return;var id=b.getAttribute('data-id');
+    S.log=S.log.filter(function(l){return String(l.id)!==id});save();render();openLog();
+  });
+
+  /* menu, export, backup */
+  $('menuBtn').onclick=function(){$('siteIn').value=S.site||'';$('rateIn').value=S.loaderRate||'';updateAutoUI();$('mMsg').textContent='';$('menuSheet').classList.add('on')};
+  $('siteIn').addEventListener('input',function(){S.site=this.value.trim();save();$('siteLbl').textContent=S.site});
+  function isNative(){try{return !!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())}catch(e){return false}}
+  function download(name,text,type){
+    if(isNative()){
+      var C=window.Capacitor,P=C.Plugins||{},FSp=null,SHp=null;
+      try{FSp=P.Filesystem||C.registerPlugin('Filesystem');SHp=P.Share||C.registerPlugin('Share')}catch(e){}
+      if(FSp&&SHp){
+        FSp.writeFile({path:name,data:text,directory:'CACHE',encoding:'utf8'})
+          .then(function(r){return SHp.share({title:name,url:r.uri,dialogTitle:'احفظ الملف أو ابعته'})})
+          .catch(function(e){if(!/cancel/i.test(String(e&&e.message||e)))toast('معرفتش أحفظ الملف')});
+        return;
+      }
+    }
+    var blob=new Blob([text],{type:type}),a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);
+  }
+  function csvCell(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+  function exportCsv(rows,name){
+    var head=['التاريخ','الوقت','الموقع','رقم العربية','اللوحة','الحمولة','السعة','الوحدة','السواق','سعر الرحلة'];
+    var lines=[head.map(csvCell).join(',')];
+    rows.sort(function(a,b){return (a.day+a.time)<(b.day+b.time)?-1:1}).forEach(function(l){
+      var t=truck(l.tid)||{};
+      lines.push([l.day,l.time.slice(0,5),S.site,t.no,t.letters?plateTxt(t):'',t.mat,t.cap,t.unit,t.driver,t.price||''].map(csvCell).join(','));
+    });
+    download(name,'\uFEFF'+lines.join('\r\n'),'text/csv;charset=utf-8');
+    $('mMsg').textContent='اتحمّل الملف: '+name;
+  }
+  $('expDay').onclick=function(){exportCsv(dayLog(day).slice(),'hasr-'+day+'.csv')};
+  $('expAll').onclick=function(){exportCsv(S.log.slice(),'hasr-all-'+today()+'.csv')};
+  $('bkp').onclick=function(){backupNow(false);$('mMsg').textContent='اتحملت النسخة الاحتياطية.'};
+  $('rst').onclick=function(){$('file').click()};
+  $('file').onchange=function(){
+    var f=this.files[0];if(!f)return;var r=new FileReader();
+    r.onload=function(){
+      try{
+        var o=JSON.parse(r.result);if(!o||!Array.isArray(o.trucks)||!Array.isArray(o.log))throw 0;
+        var ok=true;try{ok=confirm('الاسترجاع هيستبدل كل البيانات الحالية. تكمّل؟')}catch(e){}
+        if(!ok)return;
+        S={site:o.site||'',trucks:o.trucks,log:o.log,loader:o.loader||[],loaderRate:o.loaderRate||0,run:o.run||null};save();render();$('siteIn').value=S.site;$('mMsg').textContent='اتسترجعت البيانات.';
+      }catch(e){$('mMsg').textContent='الملف ده مش نسخة احتياطية صالحة.'}
+    };
+    r.readAsText(f);this.value='';
+  };
+  var clrArmed=false,cb=$('clrDay');
+  cb.onclick=function(){
+    if(clrArmed){S.log=S.log.filter(function(l){return l.day!==day});save();render();clrArmed=false;cb.textContent='تصفير رحلات اليوم';$('mMsg').textContent='اتصفّر عدّاد اليوم.'}
+    else{clrArmed=true;cb.textContent='اضغط تاني للتأكيد';setTimeout(function(){clrArmed=false;cb.textContent='تصفير رحلات اليوم'},3000)}
+  };
+
+  /* loader hours */
+  function hm(t){var p=t.split(':');return (+p[0])*60+(+p[1])}
+  function pmins(p){var d=hm(p.to)-hm(p.from);if(d<=0)d+=1440;return d}
+  function dayLoader(d){return S.loader.filter(function(p){return p.day===d}).sort(function(a,b){return hm(a.from)-hm(b.from)})}
+  function loaderMins(d){return dayLoader(d).reduce(function(a,p){return a+pmins(p)},0)}
+  function hrsDec(m){return Math.round(m/60*100)/100}
+  function hrsTxt(m){var h=Math.floor(m/60),r=m%60;return (h?h+' ساعة':'')+(h&&r?' و ':'')+(r?r+' دقيقة':'')||'0'}
+  function t12(t){var h=+t.split(':')[0],mm=t.split(':')[1];return (h%12||12)+':'+mm+' '+(h>=12?'م':'ص')}
+  function renderLoader(){
+    var ps=dayLoader(day),tm=loaderMins(day);
+    var cost=S.loaderRate>0?Math.round(tm/60*S.loaderRate*100)/100:0;
+    var h='<div class="hd"><span class="ttl">ساعات اللودر</span><div class="tot"><b>'+hrsDec(tm)+'</b><span>ساعة</span></div></div>';
+    h+='<div class="sub">'+(tm?hrsTxt(tm):'لسه مفيش ساعات متسجلة')+(cost?' · التكلفة '+cost+' جنيه':'')+'</div>';
+    h+=runUI();
+    h+=ps.map(function(p){return '<div class="prow"><span class="rng">'+t12(p.from)+' ← '+t12(p.to)+'</span><span class="hrs">'+hrsTxt(pmins(p))+(p.note?' · '+esc(p.note):'')+'</span><button class="sm" data-a="ledit" data-id="'+p.id+'">تعديل</button><button class="x" data-a="ldel" data-id="'+p.id+'" aria-label="حذف">✕</button></div>'}).join('');
+    h+='<button class="ladd" data-a="ladd">+ إضافة فترة يدوي</button>';
+    $('loader').innerHTML=h;
+  }
+  /* loader start/stop timer */
+  function nowHM(){var d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())}
+  function runStart(){return new Date(S.run.date+'T'+S.run.from+':00')}
+  function runElapsed(){return Math.max(0,Math.floor((Date.now()-runStart().getTime())/60000))}
+  function runUI(){
+    if(S.run){
+      return '<div class="run"><span class="dot"></span><span>شغّال من '+t12(S.run.from)+(S.run.date!==today()?' ('+S.run.date+')':'')+' · بقاله <b id="runEl">'+(hrsTxt(runElapsed())==='0'?'أقل من دقيقة':hrsTxt(runElapsed()))+'</b></span></div>'+
+        '<button class="stop" data-a="lstop">■ وقف وسجّل الفترة</button>'+
+        '<div class="acts"><button class="sm" data-a="lcancel">إلغاء التشغيل من غير تسجيل</button></div>';
+    }
+    return '<div class="ctas"><button class="go" data-a="lstart">▶ ابدأ دلوقتي</button><button class="go2" data-a="lstartat">ابدأ من<br>وقت تاني</button></div>';
+  }
+  setInterval(function(){var e=document.getElementById('runEl');if(S.run&&e){var t=hrsTxt(runElapsed());e.textContent=t==='0'?'أقل من دقيقة':t}},15000);
+  $('sCancel').onclick=closeAll;
+  $('sSave').onclick=function(){
+    var f=$('sTime').value;if(!f){$('sErr').textContent='اختار وقت البداية.';return}
+    S.run={date:f>nowHM()?shift(today(),-1):today(),from:f};
+    save();closeAll();render();
+  };
+  function stopRun(){
+    var el=runElapsed(),from=S.run.from,date=S.run.date,to=nowHM();
+    S.run=null;
+    if(el<1){save();render();toast('الفترة أقل من دقيقة، اتلغت');return}
+    if(el>=1440){save();render();toast('عدّت 24 ساعة. سجّلها يدوي من «إضافة فترة يدوي»');return}
+    S.loader.push({id:Date.now(),day:date,from:from,to:to,note:''});
+    day=date;save();render();
+    toast('اتسجلت فترة '+hrsTxt(el));
+  }
+
+  var lEditId=null;
+  $('loader').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;var a=b.getAttribute('data-a');
+    if(a==='lstart'){
+      if(S.run)return;S.run={date:today(),from:nowHM()};save();render();
+    }else if(a==='lstartat'){
+      if(S.run)return;$('sTime').value=nowHM();$('sErr').textContent='';$('sSheet').classList.add('on');
+    }else if(a==='lstop'){
+      if(S.run)stopRun();
+    }else if(a==='lcancel'){
+      S.run=null;save();render();
+    }else if(a==='ladd'){
+      var ps=dayLoader(day);lEditId=null;$('lTitle').textContent='ساعات اللودر';
+      $('lFrom').value=ps.length?ps[ps.length-1].to:'07:00';
+      $('lTo').value='';$('lNote').value='';$('lErr').textContent='';lPreview();
+      $('lSheet').classList.add('on');
+    }else if(a==='ledit'){
+      var eid=b.getAttribute('data-id'),ep=S.loader.filter(function(x){return String(x.id)===eid})[0];if(!ep)return;
+      lEditId=ep.id;$('lTitle').textContent='تعديل فترة اللودر';
+      $('lFrom').value=ep.from;$('lTo').value=ep.to;$('lNote').value=ep.note||'';$('lErr').textContent='';lPreview();
+      $('lSheet').classList.add('on');
+    }else if(a==='ldel'){
+      var id=b.getAttribute('data-id');
+      S.loader=S.loader.filter(function(p){return String(p.id)!==id});save();render();
+    }
+  });
+  function lPreview(){
+    var f=$('lFrom').value,t=$('lTo').value;
+    $('lPrev').textContent=(f&&t&&f!==t)?('المدة: '+hrsTxt(pmins({from:f,to:t}))+' ('+hrsDec(pmins({from:f,to:t}))+' ساعة)'):'—';
+  }
+  $('lFrom').addEventListener('input',lPreview);$('lTo').addEventListener('input',lPreview);
+  $('lCancel').onclick=closeAll;
+  $('lSave').onclick=function(){
+    var f=$('lFrom').value,t=$('lTo').value;
+    if(!f||!t){$('lErr').textContent='اختار وقت البداية ووقت النهاية.';return}
+    if(f===t){$('lErr').textContent='وقت البداية والنهاية متساويين.';return}
+    var note=$('lNote').value.trim();
+    if(lEditId){var lp=S.loader.filter(function(x){return x.id===lEditId})[0];if(lp){lp.from=f;lp.to=t;lp.note=note}}
+    else S.loader.push({id:Date.now(),day:day,from:f,to:t,note:note});
+    lEditId=null;save();closeAll();render();
+  };
+  $('rateIn').addEventListener('input',function(){S.loaderRate=num(this.value)||0;save();render()});
+  $('expLoader').onclick=function(){
+    var head=['التاريخ','الموقع','من','إلى','المدة (ساعة)','المدة','سعر الساعة','التكلفة','ملاحظة'];
+    var lines=[head.map(csvCell).join(',')];
+    S.loader.slice().sort(function(a,b){return (a.day+a.from)<(b.day+b.from)?-1:1}).forEach(function(p){
+      var m=pmins(p),hd=hrsDec(m);
+      lines.push([p.day,S.site,p.from,p.to,hd,hrsTxt(m),S.loaderRate||'',S.loaderRate>0?Math.round(m/60*S.loaderRate*100)/100:'',p.note].map(csvCell).join(','));
+    });
+    var name='loader-'+today()+'.csv';
+    download(name,'\uFEFF'+lines.join('\r\n'),'text/csv;charset=utf-8');
+    $('mMsg').textContent='اتحمّل الملف: '+name;
+  };
+
+  /* edit trip count */
+  var cId=null;
+  function openCount(t){cId=t.id;$('cTitle').textContent='عربية '+t.no;$('cNum').value=cnt(t.id,day);$('cErr').textContent='';$('cSheet').classList.add('on');setTimeout(function(){try{$('cNum').select()}catch(e){}},60)}
+  $('cCancel').onclick=closeAll;
+  $('cSave').onclick=function(){
+    var n=parseInt(toEn($('cNum').value),10);
+    if(!(n>=0)||n>999){$('cErr').textContent='اكتب رقم من 0 لـ 999.';return}
+    var cur=cnt(cId,day);
+    if(n>cur){for(var i=0;i<n-cur;i++)S.log.push({id:Date.now()+Math.random(),tid:cId,day:day,time:nowT()})}
+    else if(n<cur){var rm=cur-n;for(var j=S.log.length-1;j>=0&&rm>0;j--){if(S.log[j].tid===cId&&S.log[j].day===day){S.log.splice(j,1);rm--}}}
+    save();closeAll();render();
+  };
+
+  /* automatic backups */
+  var META={last:'',auto:true},tT;
+  try{var mr=localStorage.getItem('truck-counter-meta');if(mr)META=Object.assign(META,JSON.parse(mr))}catch(e){}
+  function saveMeta(){try{localStorage.setItem('truck-counter-meta',JSON.stringify(META))}catch(e){}}
+  function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(function(){t.classList.remove('on')},4500)}
+  function idb(){return new Promise(function(res,rej){var q=indexedDB.open('hasr-db',1);q.onupgradeneeded=function(){q.result.createObjectStore('kv')};q.onsuccess=function(){res(q.result)};q.onerror=function(){rej(q.error)}})}
+  function idbSet(k,v){return idb().then(function(db){return new Promise(function(res){var tx=db.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=res;tx.onerror=res})}).catch(function(){})}
+  function idbGet(k){return idb().then(function(db){return new Promise(function(res){var r=db.transaction('kv').objectStore('kv').get(k);r.onsuccess=function(){res(r.result)};r.onerror=function(){res(null)}})}).catch(function(){return null})}
+  var idbT;function idbQueue(){clearTimeout(idbT);idbT=setTimeout(function(){idbSet('state',JSON.stringify(S))},600)}
+  function hasData(o){return !!(o&&((o.trucks&&o.trucks.length)||(o.log&&o.log.length)||(o.loader&&o.loader.length)))}
+  function backupNow(auto){
+    download('hasr-backup-'+today()+'.json',JSON.stringify(S),'application/json');
+    META.last=today();saveMeta();updateAutoUI();
+    if(auto)toast('اتحفظت نسخة احتياطية تلقائية في التنزيلات');
+  }
+  function updateAutoUI(){
+    $('autoBtn').style.display=isNative()?'none':'block';
+    if(isNative()){$('autoHint').textContent='بيانات التطبيق بتتنسخ تلقائي جوه الموبايل بعد كل تعديل. للحفظ برّه التطبيق (درايف أو واتساب) استخدم «حفظ نسخة احتياطية الآن».';return}
+    $('autoBtn').textContent='النسخ التلقائي اليومي: '+(META.auto?'شغّال':'مقفول');
+    $('autoHint').textContent=(META.last?'آخر نسخة اتحفظت: '+META.last+'. ':'')+'الملف بيتحفظ في مجلد التنزيلات أول ما تفتح التطبيق وتدوس على أي حاجة في يوم جديد.';
+  }
+  $('autoBtn').onclick=function(){META.auto=!META.auto;saveMeta();updateAutoUI()};
+  document.addEventListener('click',function(){if(META.auto&&!isNative()&&META.last!==today()&&hasData(S))backupNow(true)},true);
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+  function autoRecover(){
+    if(hasData(S))return;
+    idbGet('state').then(function(r){
+      if(!r)return;var o;try{o=JSON.parse(r)}catch(e){return}
+      if(!hasData(o))return;
+      S={site:o.site||'',trucks:o.trucks||[],log:o.log||[],loader:o.loader||[],loaderRate:o.loaderRate||0,run:o.run||null};
+      save();render();toast('رجّعت بياناتك من النسخة التلقائية الداخلية');
+    });
+  }
+
+  load();render();autoRecover();
+  if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!window.Capacitor){navigator.serviceWorker.register('sw.js').catch(function(){})}
+})();
+</script>
+</body>
+</html>

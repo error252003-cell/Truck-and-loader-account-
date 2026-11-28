@@ -1,0 +1,7 @@
+{
+  "appId": "com.hasr.trucks",
+  "appName": "حصر العربيات",
+  "webDir": "www",
+  "server": { "androidScheme": "https" },
+  "android": { "backgroundColor": "#1a2639" }
+}
